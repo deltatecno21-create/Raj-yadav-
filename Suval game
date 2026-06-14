@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Raj Survival Game</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: black;
+      color: white;
+      text-align: center;
+    }
+    #storyBox {
+      padding: 20px;
+      height: 200px;
+      background: rgba(0,0,0,0.8);
+    }
+    #gameArea {
+      width: 100%;
+      height: 400px;
+      background: url('https://i.imgur.com/8QZ7Z7F.jpg');
+      background-size: cover;
+      position: relative;
+      overflow: hidden;
+    }
+    #player {
+      width: 40px;
+      height: 40px;
+      background: red;
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🎮 Raj Survival Game</h2>
+
+<div id="storyBox">
+  <p id="storyText">Loading story...</p>
+  <button onclick="nextScene()">Next</button>
+</div>
+
+<div id="gameArea" style="display:none;">
+  <div id="player"></div>
+</div>
+
+<script>
+let scenes = [
+"Raj… utho, tumhare bina sab adhoora lagta hai.",
+"Papa! Papa! Chalo khelte hain!",
+"Tum hamesha kaam ke peeche rehte ho…",
+"Papa please mat jao…",
+"Main wapas aaunga… promise.",
+"Plane crash… Raj jungle me akela hai…",
+"Survive karo aur family ke paas wapas jao!"
+];
+
+let index = 0;
+
+function nextScene() {
+  index++;
+  if(index < scenes.length) {
+    document.getElementById("storyText").innerText = scenes[index];
+  } else {
+    startGame();
+  }
+}
+
+function startGame() {
+  document.getElementById("storyBox").style.display = "none";
+  document.getElementById("gameArea").style.display = "block";
+}
+
+let player = document.getElementById("player");
+
+document.addEventListener("keydown", function(e) {
+  let left = player.offsetLeft;
+
+  if(e.key === "ArrowLeft") {
+    player.style.left = (left - 10) + "px";
+  }
+  if(e.key === "ArrowRight") {
+    player.style.left = (left + 10) + "px";
+  }
+});
+</script>
+
+</body>
+</html>
